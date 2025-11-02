@@ -1,0 +1,119 @@
+import { useState } from "react";
+import { useLanguage } from "@/contexts/LanguageContext";
+import { Card } from "@/components/ui/card";
+import { Button } from "@/components/ui/button";
+import { Input } from "@/components/ui/input";
+import { Label } from "@/components/ui/label";
+import DemoLabel from "@/components/DemoLabel";
+import WarningBanner from "@/components/WarningBanner";
+import LanguageToggle from "@/components/LanguageToggle";
+import RolesList from "@/components/RolesList";
+import SecurityBadges from "@/components/SecurityBadges";
+import { ArrowRight } from "lucide-react";
+
+interface LoginPageProps {
+  onLogin: (email: string, password: string) => void;
+}
+
+export default function LoginPage({ onLogin }: LoginPageProps) {
+  const { t } = useLanguage();
+  const [email, setEmail] = useState("");
+  const [password, setPassword] = useState("");
+  
+  const handleSubmit = (e: React.FormEvent) => {
+    e.preventDefault();
+    onLogin(email, password);
+  };
+  
+  return (
+    <div className="min-h-screen bg-background">
+      <DemoLabel />
+      
+      <header className="border-b border-border bg-background">
+        <div className="max-w-6xl mx-auto px-4 py-4 flex justify-between items-center">
+          <div className="flex items-center gap-2">
+            <div className="h-8 w-8 bg-primary rounded-md flex items-center justify-center">
+              <span className="text-primary-foreground font-bold text-sm">CP</span>
+            </div>
+            <span className="font-semibold text-lg text-foreground">Career Portal</span>
+          </div>
+          <LanguageToggle />
+        </div>
+      </header>
+      
+      <WarningBanner />
+      
+      <main className="max-w-6xl mx-auto px-4 py-12">
+        <div className="grid md:grid-cols-2 gap-8 items-start">
+          <div className="space-y-6">
+            <div>
+              <h1 className="text-3xl font-semibold text-foreground mb-2" data-testid="text-welcome-title">
+                {t.welcomeTitle}
+              </h1>
+              <p className="text-base text-muted-foreground" data-testid="text-welcome-subtitle">
+                {t.welcomeSubtitle}
+              </p>
+            </div>
+            
+            <RolesList />
+          </div>
+          
+          <Card className="p-8 shadow-lg">
+            <form onSubmit={handleSubmit} className="space-y-6">
+              <div>
+                <h2 className="text-xl font-semibold text-foreground mb-2" data-testid="text-login-title">
+                  {t.loginTitle}
+                </h2>
+              </div>
+              
+              <div className="space-y-4">
+                <div className="space-y-2">
+                  <Label htmlFor="email" className="text-sm font-medium">
+                    {t.emailLabel}
+                  </Label>
+                  <Input
+                    id="email"
+                    type="email"
+                    placeholder={t.emailPlaceholder}
+                    value={email}
+                    onChange={(e) => setEmail(e.target.value)}
+                    className="h-12"
+                    data-testid="input-email"
+                    required
+                  />
+                </div>
+                
+                <div className="space-y-2">
+                  <Label htmlFor="password" className="text-sm font-medium">
+                    {t.passwordLabel}
+                  </Label>
+                  <Input
+                    id="password"
+                    type="password"
+                    placeholder={t.passwordPlaceholder}
+                    value={password}
+                    onChange={(e) => setPassword(e.target.value)}
+                    className="h-12"
+                    data-testid="input-password"
+                    required
+                  />
+                </div>
+              </div>
+              
+              <Button 
+                type="submit" 
+                className="w-full h-12 text-base font-semibold"
+                data-testid="button-login"
+              >
+                {t.loginButton}
+                <ArrowRight className="ml-2 h-4 w-4" />
+              </Button>
+              
+              <SecurityBadges />
+            </form>
+          </Card>
+        </div>
+      </main>
+    </div>
+  );
+}
