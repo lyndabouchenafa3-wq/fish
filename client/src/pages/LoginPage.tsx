@@ -64,7 +64,7 @@ export default function LoginPage({ onLogin }: LoginPageProps) {
                 <img
                   src={microsoftLogo}
                   alt="Microsoft 365"
-                  className="h-10 mb-4"
+                  className="h-14 mb-4"
                 />
                 <h2
                   className="text-xl font-semibold text-foreground text-center"
