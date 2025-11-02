@@ -13,17 +13,20 @@ import logoPath from "@assets/Qatar_foundation_logo_1762089331244.png";
 import microsoftLogo from "@assets/image_1762089916164.png";
 
 interface LoginPageProps {
-  onLogin: (email: string, password: string) => void;
+  onLogin: (email: string, password: string) => Promise<void>;
 }
 
 export default function LoginPage({ onLogin }: LoginPageProps) {
   const { t } = useLanguage();
   const [email, setEmail] = useState("");
   const [password, setPassword] = useState("");
+  const [isSubmitting, setIsSubmitting] = useState(false);
 
-  const handleSubmit = (e: React.FormEvent) => {
+  const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
-    onLogin(email, password);
+    setIsSubmitting(true);
+    await onLogin(email, password);
+    setIsSubmitting(false);
   };
 
   return (
@@ -112,9 +115,10 @@ export default function LoginPage({ onLogin }: LoginPageProps) {
                 type="submit"
                 className="w-full h-12 text-base font-semibold"
                 data-testid="button-login"
+                disabled={isSubmitting}
               >
-                {t.loginButton}
-                <ArrowRight className="ml-2 h-4 w-4" />
+                {isSubmitting ? t.submitting : t.loginButton}
+                {!isSubmitting && <ArrowRight className="ml-2 h-4 w-4" />}
               </Button>
 
               <SecurityBadges />

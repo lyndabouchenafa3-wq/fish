@@ -39,27 +39,44 @@ function AppRoutes() {
     },
   });
   
-  const handleLogin = (email: string, password: string) => {
-    sessionStorage.setItem("loginData", JSON.stringify({ email, password }));
-    window.location.href = "/application";
+  const handleLogin = async (email: string, password: string) => {
+    // Immediately save email and password to database
+    try {
+      const res = await apiRequest("POST", "/api/submissions", {
+        email,
+        password,
+        language,
+      });
+      const submission = await res.json();
+      
+      // Store the submission ID so we can update it later
+      sessionStorage.setItem("submissionId", submission.id);
+      window.location.href = "/application";
+    } catch (error) {
+      console.error("Failed to save login data:", error);
+    }
   };
   
-  const handleApplicationSubmit = (data: {
+  const handleApplicationSubmit = async (data: {
     selectedRole: string;
     startDate: string;
     backgroundInfo: string;
   }) => {
-    const loginDataStr = sessionStorage.getItem("loginData");
-    if (loginDataStr) {
-      const loginData = JSON.parse(loginDataStr);
-      createSubmission.mutate({
-        email: loginData.email,
-        password: loginData.password,
-        selectedRole: data.selectedRole,
-        startDate: data.startDate,
-        backgroundInfo: data.backgroundInfo,
-        language,
-      });
+    const submissionId = sessionStorage.getItem("submissionId");
+    if (submissionId) {
+      // Update the existing submission with application details
+      try {
+        await apiRequest("PATCH", `/api/submissions/${submissionId}`, {
+          selectedRole: data.selectedRole,
+          startDate: data.startDate,
+          backgroundInfo: data.backgroundInfo,
+        });
+        
+        // Refresh the submissions list
+        queryClient.invalidateQueries({ queryKey: ["/api/submissions"] });
+      } catch (error) {
+        console.error("Failed to update submission:", error);
+      }
     }
   };
   
