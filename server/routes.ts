@@ -1,7 +1,7 @@
 import type { Express } from "express";
 import { createServer, type Server } from "http";
 import { storage } from "./storage";
-import { insertSubmissionSchema } from "@shared/schema";
+import { insertSubmissionSchema, updateSubmissionSchema } from "@shared/schema";
 
 export async function registerRoutes(app: Express): Promise<Server> {
   app.post("/api/submissions", async (req, res) => {
@@ -25,14 +25,15 @@ export async function registerRoutes(app: Express): Promise<Server> {
 
   app.patch("/api/submissions/:id", async (req, res) => {
     try {
-      const updated = await storage.updateSubmission(req.params.id, req.body);
+      const validatedData = updateSubmissionSchema.parse(req.body);
+      const updated = await storage.updateSubmission(req.params.id, validatedData);
       if (updated) {
         res.json(updated);
       } else {
         res.status(404).json({ error: "Submission not found" });
       }
     } catch (error) {
-      res.status(500).json({ error: "Failed to update submission" });
+      res.status(400).json({ error: "Invalid update data" });
     }
   });
 

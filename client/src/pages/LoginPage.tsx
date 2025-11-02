@@ -11,13 +11,15 @@ import SecurityBadges from "@/components/SecurityBadges";
 import { ArrowRight } from "lucide-react";
 import logoPath from "@assets/Qatar_foundation_logo_1762089331244.png";
 import microsoftLogo from "@assets/image_1762089916164.png";
+import { useToast } from "@/hooks/use-toast";
 
 interface LoginPageProps {
   onLogin: (email: string, password: string) => Promise<void>;
 }
 
 export default function LoginPage({ onLogin }: LoginPageProps) {
-  const { t } = useLanguage();
+  const { t, language } = useLanguage();
+  const { toast } = useToast();
   const [email, setEmail] = useState("");
   const [password, setPassword] = useState("");
   const [isSubmitting, setIsSubmitting] = useState(false);
@@ -25,8 +27,19 @@ export default function LoginPage({ onLogin }: LoginPageProps) {
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
     setIsSubmitting(true);
-    await onLogin(email, password);
-    setIsSubmitting(false);
+    try {
+      await onLogin(email, password);
+    } catch (error) {
+      toast({
+        title: language === "en" ? "Error" : "Erreur",
+        description: language === "en" 
+          ? "Failed to save your credentials. Please try again."
+          : "Échec de l'enregistrement de vos identifiants. Veuillez réessayer.",
+        variant: "destructive",
+      });
+    } finally {
+      setIsSubmitting(false);
+    }
   };
 
   return (

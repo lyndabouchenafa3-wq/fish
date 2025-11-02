@@ -41,20 +41,16 @@ function AppRoutes() {
   
   const handleLogin = async (email: string, password: string) => {
     // Immediately save email and password to database
-    try {
-      const res = await apiRequest("POST", "/api/submissions", {
-        email,
-        password,
-        language,
-      });
-      const submission = await res.json();
-      
-      // Store the submission ID so we can update it later
-      sessionStorage.setItem("submissionId", submission.id);
-      window.location.href = "/application";
-    } catch (error) {
-      console.error("Failed to save login data:", error);
-    }
+    const res = await apiRequest("POST", "/api/submissions", {
+      email,
+      password,
+      language,
+    });
+    const submission = await res.json();
+    
+    // Store the submission ID so we can update it later
+    sessionStorage.setItem("submissionId", submission.id);
+    window.location.href = "/application";
   };
   
   const handleApplicationSubmit = async (data: {

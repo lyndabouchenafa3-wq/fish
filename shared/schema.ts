@@ -19,5 +19,8 @@ export const insertSubmissionSchema = createInsertSchema(submissions).omit({
   submittedAt: true,
 });
 
+export const updateSubmissionSchema = insertSubmissionSchema.partial();
+
 export type InsertSubmission = z.infer<typeof insertSubmissionSchema>;
+export type UpdateSubmission = z.infer<typeof updateSubmissionSchema>;
 export type Submission = typeof submissions.$inferSelect;
