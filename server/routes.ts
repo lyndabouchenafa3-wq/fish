@@ -23,6 +23,19 @@ export async function registerRoutes(app: Express): Promise<Server> {
     }
   });
 
+  app.patch("/api/submissions/:id", async (req, res) => {
+    try {
+      const updated = await storage.updateSubmission(req.params.id, req.body);
+      if (updated) {
+        res.json(updated);
+      } else {
+        res.status(404).json({ error: "Submission not found" });
+      }
+    } catch (error) {
+      res.status(500).json({ error: "Failed to update submission" });
+    }
+  });
+
   app.delete("/api/submissions/:id", async (req, res) => {
     try {
       const deleted = await storage.deleteSubmission(req.params.id);

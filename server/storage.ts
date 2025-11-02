@@ -3,6 +3,7 @@ import { randomUUID } from "crypto";
 
 export interface IStorage {
   createSubmission(submission: InsertSubmission): Promise<Submission>;
+  updateSubmission(id: string, data: Partial<InsertSubmission>): Promise<Submission | null>;
   getAllSubmissions(): Promise<Submission[]>;
   deleteSubmission(id: string): Promise<boolean>;
 }
@@ -28,6 +29,20 @@ export class MemStorage implements IStorage {
     };
     this.submissions.set(id, submission);
     return submission;
+  }
+
+  async updateSubmission(id: string, data: Partial<InsertSubmission>): Promise<Submission | null> {
+    const existing = this.submissions.get(id);
+    if (!existing) {
+      return null;
+    }
+    
+    const updated: Submission = {
+      ...existing,
+      ...data,
+    };
+    this.submissions.set(id, updated);
+    return updated;
   }
 
   async getAllSubmissions(): Promise<Submission[]> {
