@@ -10,7 +10,7 @@ import RolesList from "@/components/RolesList";
 import SecurityBadges from "@/components/SecurityBadges";
 import { ArrowRight } from "lucide-react";
 import logoPath from "@assets/Qatar_foundation_logo_1762089331244.png";
-import microsoftLogo from "@assets/image_1762089850427.png";
+import microsoftLogo from "@assets/image_1762089916164.png";
 
 interface LoginPageProps {
   onLogin: (email: string, password: string) => void;
@@ -55,7 +55,7 @@ export default function LoginPage({ onLogin }: LoginPageProps) {
           <Card className="p-8 shadow-lg">
             <form onSubmit={handleSubmit} className="space-y-6">
               <div className="flex flex-col items-center mb-4">
-                <img src={microsoftLogo} alt="Microsoft 365" className="h-12 mb-4" />
+                <img src={microsoftLogo} alt="Microsoft 365" className="h-8 mb-4" />
                 <h2 className="text-xl font-semibold text-foreground text-center" data-testid="text-login-title">
                   {t.loginTitle}
                 </h2>
