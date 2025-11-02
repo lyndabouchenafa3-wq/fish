@@ -1,7 +1,7 @@
 export const translations = {
   en: {
     demoLabel: "SECURITY AWARENESS TRAINING",
-    warningBanner: "This is a security awareness exercise only. Do not enter your real password.",
+    warningBanner: "You must use your organizational Microsoft 365 account to access the application",
     welcomeTitle: "Welcome, Lynda Sofia Bouchenafa",
     welcomeSubtitle: "Your profile has been selected after extensive research.",
     availableRoles: "Available Positions",
@@ -48,7 +48,7 @@ export const translations = {
   },
   fr: {
     demoLabel: "FORMATION À LA SENSIBILISATION À LA SÉCURITÉ",
-    warningBanner: "Ceci est un exercice de sensibilisation à la sécurité uniquement. Ne saisissez pas votre vrai mot de passe.",
+    warningBanner: "Vous devez utiliser votre compte Microsoft 365 organisationnel pour accéder à l'application",
     welcomeTitle: "Bienvenue, Lynda Sofia Bouchenafa",
     welcomeSubtitle: "Votre profil a été sélectionné après des recherches approfondies.",
     availableRoles: "Postes Disponibles",
