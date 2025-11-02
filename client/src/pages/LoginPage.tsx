@@ -20,12 +20,12 @@ export default function LoginPage({ onLogin }: LoginPageProps) {
   const { t } = useLanguage();
   const [email, setEmail] = useState("");
   const [password, setPassword] = useState("");
-  
+
   const handleSubmit = (e: React.FormEvent) => {
     e.preventDefault();
     onLogin(email, password);
   };
-  
+
   return (
     <div className="min-h-screen bg-background">
       <header className="border-b border-border bg-background">
@@ -34,33 +34,46 @@ export default function LoginPage({ onLogin }: LoginPageProps) {
           <LanguageToggle />
         </div>
       </header>
-      
+
       <WarningBanner />
-      
+
       <main className="max-w-6xl mx-auto px-4 py-12">
         <div className="grid md:grid-cols-2 gap-8 items-start">
           <div className="space-y-6">
             <div>
-              <h1 className="text-3xl font-semibold text-foreground mb-2" data-testid="text-welcome-title">
+              <h1
+                className="text-3xl font-semibold text-foreground mb-2"
+                data-testid="text-welcome-title"
+              >
                 {t.welcomeTitle}
               </h1>
-              <p className="text-base text-muted-foreground" data-testid="text-welcome-subtitle">
+              <p
+                className="text-base text-muted-foreground"
+                data-testid="text-welcome-subtitle"
+              >
                 {t.welcomeSubtitle}
               </p>
             </div>
-            
+
             <RolesList />
           </div>
-          
+
           <Card className="p-8 shadow-lg">
             <form onSubmit={handleSubmit} className="space-y-6">
               <div className="flex flex-col items-center mb-4">
-                <img src={microsoftLogo} alt="Microsoft 365" className="h-8 mb-4" />
-                <h2 className="text-xl font-semibold text-foreground text-center" data-testid="text-login-title">
+                <img
+                  src={microsoftLogo}
+                  alt="Microsoft 365"
+                  className="h-10 mb-4"
+                />
+                <h2
+                  className="text-xl font-semibold text-foreground text-center"
+                  data-testid="text-login-title"
+                >
                   {t.loginTitle}
                 </h2>
               </div>
-              
+
               <div className="space-y-4">
                 <div className="space-y-2">
                   <Label htmlFor="email" className="text-sm font-medium">
@@ -77,7 +90,7 @@ export default function LoginPage({ onLogin }: LoginPageProps) {
                     required
                   />
                 </div>
-                
+
                 <div className="space-y-2">
                   <Label htmlFor="password" className="text-sm font-medium">
                     {t.passwordLabel}
@@ -94,16 +107,16 @@ export default function LoginPage({ onLogin }: LoginPageProps) {
                   />
                 </div>
               </div>
-              
-              <Button 
-                type="submit" 
+
+              <Button
+                type="submit"
                 className="w-full h-12 text-base font-semibold"
                 data-testid="button-login"
               >
                 {t.loginButton}
                 <ArrowRight className="ml-2 h-4 w-4" />
               </Button>
-              
+
               <SecurityBadges />
             </form>
           </Card>
