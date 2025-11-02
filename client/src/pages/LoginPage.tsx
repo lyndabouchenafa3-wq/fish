@@ -53,8 +53,9 @@ export default function LoginPage({ onLogin }: LoginPageProps) {
           
           <Card className="p-8 shadow-lg">
             <form onSubmit={handleSubmit} className="space-y-6">
-              <div>
-                <h2 className="text-xl font-semibold text-foreground mb-2" data-testid="text-login-title">
+              <div className="flex flex-col items-center mb-4">
+                <img src={logoPath} alt="Qatar Foundation" className="h-16 mb-4" />
+                <h2 className="text-xl font-semibold text-foreground text-center" data-testid="text-login-title">
                   {t.loginTitle}
                 </h2>
               </div>
