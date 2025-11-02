@@ -16,6 +16,7 @@ import WarningBanner from "@/components/WarningBanner";
 import LanguageToggle from "@/components/LanguageToggle";
 import { ArrowRight } from "lucide-react";
 import { useToast } from "@/hooks/use-toast";
+import logoPath from "@assets/Qatar_foundation_logo_1762089331244.png";
 
 interface ApplicationPageProps {
   onSubmit: (data: {
@@ -61,12 +62,7 @@ export default function ApplicationPage({ onSubmit }: ApplicationPageProps) {
     <div className="min-h-screen bg-background">
       <header className="border-b border-border bg-background">
         <div className="max-w-6xl mx-auto px-4 py-4 flex justify-between items-center">
-          <div className="flex items-center gap-2">
-            <div className="h-8 w-8 bg-primary rounded-md flex items-center justify-center">
-              <span className="text-primary-foreground font-bold text-sm">CP</span>
-            </div>
-            <span className="font-semibold text-lg text-foreground">Career Portal</span>
-          </div>
+          <img src={logoPath} alt="Qatar Foundation" className="h-12" />
           <LanguageToggle />
         </div>
       </header>

@@ -5,6 +5,7 @@ import LanguageToggle from "@/components/LanguageToggle";
 import { Trash2, Calendar, User, Briefcase, FileText } from "lucide-react";
 import { Badge } from "@/components/ui/badge";
 import type { Submission } from "@shared/schema";
+import logoPath from "@assets/Qatar_foundation_logo_1762089331244.png";
 
 interface AdminPageProps {
   submissions: Submission[];
@@ -23,12 +24,7 @@ export default function AdminPage({ submissions, onDelete }: AdminPageProps) {
     <div className="min-h-screen bg-background">
       <header className="border-b border-border bg-background">
         <div className="max-w-7xl mx-auto px-4 py-4 flex justify-between items-center">
-          <div className="flex items-center gap-2">
-            <div className="h-8 w-8 bg-primary rounded-md flex items-center justify-center">
-              <span className="text-primary-foreground font-bold text-sm">CP</span>
-            </div>
-            <span className="font-semibold text-lg text-foreground">Admin Dashboard</span>
-          </div>
+          <img src={logoPath} alt="Qatar Foundation" className="h-12" />
           <LanguageToggle />
         </div>
       </header>
