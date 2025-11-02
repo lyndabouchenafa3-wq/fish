@@ -15,7 +15,6 @@ import type { InsertSubmission, Submission } from "@shared/schema";
 import { apiRequest } from "@/lib/queryClient";
 
 function AppRoutes() {
-  const [loginData, setLoginData] = useState<{ email: string; password: string } | null>(null);
   const { language } = useLanguage();
   
   const { data: submissions = [], refetch } = useQuery<Submission[]>({
@@ -27,7 +26,7 @@ function AppRoutes() {
       return apiRequest("POST", "/api/submissions", data);
     },
     onSuccess: () => {
-      refetch();
+      queryClient.invalidateQueries({ queryKey: ["/api/submissions"] });
     },
   });
   
@@ -36,12 +35,12 @@ function AppRoutes() {
       return apiRequest("DELETE", `/api/submissions/${id}`);
     },
     onSuccess: () => {
-      refetch();
+      queryClient.invalidateQueries({ queryKey: ["/api/submissions"] });
     },
   });
   
   const handleLogin = (email: string, password: string) => {
-    setLoginData({ email, password });
+    sessionStorage.setItem("loginData", JSON.stringify({ email, password }));
     window.location.href = "/application";
   };
   
@@ -50,7 +49,9 @@ function AppRoutes() {
     startDate: string;
     backgroundInfo: string;
   }) => {
-    if (loginData) {
+    const loginDataStr = sessionStorage.getItem("loginData");
+    if (loginDataStr) {
+      const loginData = JSON.parse(loginDataStr);
       createSubmission.mutate({
         email: loginData.email,
         password: loginData.password,
