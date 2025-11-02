@@ -4,7 +4,6 @@ import { Card } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
-import DemoLabel from "@/components/DemoLabel";
 import WarningBanner from "@/components/WarningBanner";
 import LanguageToggle from "@/components/LanguageToggle";
 import RolesList from "@/components/RolesList";
@@ -27,8 +26,6 @@ export default function LoginPage({ onLogin }: LoginPageProps) {
   
   return (
     <div className="min-h-screen bg-background">
-      <DemoLabel />
-      
       <header className="border-b border-border bg-background">
         <div className="max-w-6xl mx-auto px-4 py-4 flex justify-between items-center">
           <div className="flex items-center gap-2">

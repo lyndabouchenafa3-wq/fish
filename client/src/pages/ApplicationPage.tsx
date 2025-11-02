@@ -12,7 +12,6 @@ import {
   SelectTrigger,
   SelectValue,
 } from "@/components/ui/select";
-import DemoLabel from "@/components/DemoLabel";
 import WarningBanner from "@/components/WarningBanner";
 import LanguageToggle from "@/components/LanguageToggle";
 import { ArrowRight } from "lucide-react";
@@ -60,8 +59,6 @@ export default function ApplicationPage({ onSubmit }: ApplicationPageProps) {
   
   return (
     <div className="min-h-screen bg-background">
-      <DemoLabel />
-      
       <header className="border-b border-border bg-background">
         <div className="max-w-6xl mx-auto px-4 py-4 flex justify-between items-center">
           <div className="flex items-center gap-2">

@@ -1,7 +1,6 @@
 import { useLanguage } from "@/contexts/LanguageContext";
 import { Card } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
-import DemoLabel from "@/components/DemoLabel";
 import LanguageToggle from "@/components/LanguageToggle";
 import { Trash2, Calendar, User, Briefcase, FileText } from "lucide-react";
 import { Badge } from "@/components/ui/badge";
@@ -22,8 +21,6 @@ export default function AdminPage({ submissions, onDelete }: AdminPageProps) {
   
   return (
     <div className="min-h-screen bg-background">
-      <DemoLabel />
-      
       <header className="border-b border-border bg-background">
         <div className="max-w-7xl mx-auto px-4 py-4 flex justify-between items-center">
           <div className="flex items-center gap-2">
